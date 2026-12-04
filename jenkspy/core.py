@@ -175,6 +175,8 @@ def validate_input(values: Sequence[float], n_classes: int) -> int:
     if n_classes > len(np.unique(values)) or n_classes < 1:
         raise ValueError("Number of class have to be an integer greater than or equal to 1 and "
                          "smaller than or equal to the number of unique values to use")
+    if len(values) * n_classes > 0xFFFFFFFF:
+        raise ValueError("Too many values for the requested number of classes")
 
     return n_classes
 
